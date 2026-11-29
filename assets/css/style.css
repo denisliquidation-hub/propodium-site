@@ -298,6 +298,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .footer-grid a:hover { color: var(--teal-light); }
 .footer-bottom { border-top: 1px solid var(--line-dark); padding-block: 22px; font-size: .88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .site-footer .placeholder { font-size: .82em; }
+/* "Made by" credit (Selena Digital Systems), last item of the bottom bar */
+.sds-credit { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: inherit; line-height: 1; color: inherit; opacity: .75; text-decoration: none; transition: opacity .2s; }
+.sds-credit:hover, .sds-credit:focus-visible { opacity: 1; text-decoration: none; }
+.sds-credit img { height: 16px; width: auto; display: block; flex: none; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 

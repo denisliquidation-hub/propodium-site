@@ -24,6 +24,8 @@ logo_dark = (logo_light.replace('fill="#0E9F9C"', 'fill="#2CD4CF"')
 logo_inline = re.sub(r'<title>.*?</title>', '', logo_dark).replace(' width="297" height="82"', '').replace('role="img" aria-label="ProPodium Events"', 'aria-hidden="true" focusable="false"')
 
 STAR = '<span class="star" aria-hidden="true"></span>'
+# "Made by" credit in the footer bottom bar: Selena Digital Systems symbol
+SDS_SYMBOL = os.path.join(BASE, "sds-symbol.png")
 
 def ph(v):
     return f'<span class="placeholder">{v}</span>'
@@ -91,7 +93,7 @@ def header(cur, href):
   </div>
 </header>'''
 
-def footer(href):
+def footer(href, sds_src):
     cats = "".join(f'<li><a href="{href(c["id"])}">{c["menu"]}</a></li>' for c in CATS)
     return f'''<footer class="site-footer">
   <div class="wrap footer-grid">
@@ -124,6 +126,7 @@ def footer(href):
   <div class="wrap footer-bottom">
     <span>&copy; 2026 {NAME_HTML}. All rights reserved.</span>
     <span>Pro Podium. Professional support, podium-level service.</span>
+    <a class="sds-credit" href="https://selenadigitalsystems.com" target="_blank" rel="noopener"><span>Made by</span> <img src="{sds_src}" alt="Selena Digital Systems" width="46" height="72" loading="lazy" decoding="async"> <span>selenadigitalsystems.com</span></a>
   </div>
 </footer>'''
 
@@ -653,6 +656,7 @@ def build_site():
     open(os.path.join(SITE, "assets", "img", "propodium-logo.svg"), "w").write(logo_light)
     open(os.path.join(SITE, "assets", "img", "propodium-logo-dark-bg.svg"), "w").write(logo_dark)
     open(os.path.join(SITE, "favicon.svg"), "w").write(icon_svg)
+    shutil.copy(SDS_SYMBOL, os.path.join(SITE, "assets", "img", "sds-symbol.png"))
     for src, dst in [("icon-32.png", "favicon-32.png"), ("icon-180.png", "apple-touch-icon.png"),
                      ("icon-512.png", "assets/img/propodium-icon-512.png"), ("logo-dark-1200.png", "assets/img/og-image.png")]:
         shutil.copy(os.path.join(IN, src), os.path.join(SITE, dst))
@@ -691,7 +695,7 @@ def build_site():
 <main id="main">
 {body_for(pid, href, False)}
 </main>
-{footer(href)}
+{footer(href, pre + "assets/img/sds-symbol.png")}
 <script src="{pre}assets/js/main.js"></script>
 </body>
 </html>
@@ -710,9 +714,10 @@ def build_preview():
     href = lambda p, anchor=None: "#" + p + ("/" + anchor if anchor else "")
     css = open(os.path.join(BASE, "style.css")).read()
     fav = "data:image/svg+xml;base64," + base64.b64encode(icon_svg.encode()).decode()
+    sds = "data:image/png;base64," + base64.b64encode(open(SDS_SYMBOL, "rb").read()).decode()
     pages = ""
     for pid in PAGES:
-        pages += f'<div id="page-{pid}" class="page"{" hidden" if pid != "home" else ""}>\n{header(pid, href)}\n<main>\n{body_for(pid, href, True)}\n</main>\n{footer(href)}\n</div>\n'
+        pages += f'<div id="page-{pid}" class="page"{" hidden" if pid != "home" else ""}>\n{header(pid, href)}\n<main>\n{body_for(pid, href, True)}\n</main>\n{footer(href, sds)}\n</div>\n'
     html = f'''<title>Pro Podium Events Site</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{a(PAGES["home"][2])}">
