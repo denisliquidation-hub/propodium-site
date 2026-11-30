@@ -71,16 +71,39 @@ def photo_src(key, w):
         return "data:image/webp;base64," + base64.b64encode(open(os.path.join(PHOTO_DIR, f), "rb").read()).decode()
     return f'{IMG["pre"]}assets/img/photos/{f}'
 
+def lic_url(lic):
+    m = re.match(r"CC (BY(?:-SA)?) ([0-9.]+)", lic or "")
+    if m:
+        return f"https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/"
+    if (lic or "").startswith("CC0"):
+        return "https://creativecommons.org/publicdomain/zero/1.0/"
+    return ""
+
+def credit(p):
+    if not p.get("author"):
+        return ""
+    who = f'<a href="{a(p["source"])}" target="_blank" rel="noopener">{esc(p["author"])}</a>'
+    lic = p.get("license", "")
+    lu = lic_url(lic)
+    lic_html = f'<a href="{lu}" target="_blank" rel="noopener">{esc(lic)}</a>' if lu else esc(lic)
+    return f'<figcaption class="credit">Photo: {who} / Wikimedia Commons, {lic_html}</figcaption>'
+
+# category cards / home rows reuse one event photo of that category
+CARD_PHOTO = {"ev-motorsport": "f1-austin", "ev-sports": "super-bowl", "ev-festivals": "cannes",
+              "ev-business": "ces", "ev-government": "un-general-assembly"}
+
 def photo(key, cls="photo", sizes="(max-width: 900px) 100vw, 760px", small=False):
+    key = CARD_PHOTO.get(key, key) if key not in PHOTOS else key
     if key not in PHOTOS:
         return ""
-    alt = esc(PHOTOS[key]["alt"])
+    p = PHOTOS[key]
+    alt = esc(p["alt"])
     if IMG["inline"] or small:
         img = f'<img src="{photo_src(key, 640)}" width="640" height="360" alt="{alt}" loading="lazy" decoding="async">'
     else:
         img = (f'<img src="{photo_src(key, 1200)}" srcset="{photo_src(key, 640)} 640w, {photo_src(key, 1200)} 1200w" '
                f'sizes="{sizes}" width="1200" height="675" alt="{alt}" loading="lazy" decoding="async">')
-    return f'<figure class="{cls}">{img}</figure>'
+    return f'<figure class="{cls}">{img}{credit(p)}</figure>'
 
 
 # ---------- page registry ----------
