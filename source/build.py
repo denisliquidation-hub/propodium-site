@@ -44,7 +44,7 @@ if (/(^|\\.)propodiumevents\\.com$/.test(location.hostname)) {{
 
 # Microsoft Clarity (heatmaps + session recordings). Set CLARITY_ID to the
 # project ID from clarity.microsoft.com; empty = no tag. Public domain only.
-CLARITY_ID = ""
+CLARITY_ID = "zlzfpxlccv"
 CLARITY_TAG = (f'''<script>
 if (/(^|\\.)propodiumevents\\.com$/.test(location.hostname)) {{
   (function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
