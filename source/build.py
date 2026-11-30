@@ -58,11 +58,30 @@ def esc(s):
 def mail(addr):
     return f'<a href="mailto:{addr}">{addr}</a>'
 
-def media(desc):
-    return f'''<figure class="media-ph">
-  <div class="media-ph-box" aria-hidden="true"><span class="star"></span></div>
-  <figcaption><strong>Photo placeholder.</strong> {esc(desc)}</figcaption>
-</figure>'''
+# ---------- photos ----------
+# Free-license stock photos (Unsplash License), self-hosted as WebP in two widths.
+# photos.json maps a key (event anchor, service id or category id) to its alt text.
+PHOTO_DIR = os.path.join(BASE, "photos")
+PHOTOS = json.load(open(os.path.join(BASE, "photos.json"))) if os.path.exists(os.path.join(BASE, "photos.json")) else {}
+IMG = {"pre": "", "inline": False}  # set per page by the builders
+
+def photo_src(key, w):
+    f = f"{key}-{w}.webp"
+    if IMG["inline"]:
+        return "data:image/webp;base64," + base64.b64encode(open(os.path.join(PHOTO_DIR, f), "rb").read()).decode()
+    return f'{IMG["pre"]}assets/img/photos/{f}'
+
+def photo(key, cls="photo", sizes="(max-width: 900px) 100vw, 760px", small=False):
+    if key not in PHOTOS:
+        return ""
+    alt = esc(PHOTOS[key]["alt"])
+    if IMG["inline"] or small:
+        img = f'<img src="{photo_src(key, 640)}" width="640" height="360" alt="{alt}" loading="lazy" decoding="async">'
+    else:
+        img = (f'<img src="{photo_src(key, 1200)}" srcset="{photo_src(key, 640)} 640w, {photo_src(key, 1200)} 1200w" '
+               f'sizes="{sizes}" width="1200" height="675" alt="{alt}" loading="lazy" decoding="async">')
+    return f'<figure class="{cls}">{img}</figure>'
+
 
 # ---------- page registry ----------
 # pid -> (file, title, description)
@@ -178,6 +197,7 @@ def category_cards(href):
     for c in CATS:
         evs = "".join(f'<li><a href="{href(c["id"], e["anchor"])}">{esc(e["short"])}</a></li>' for e in c["events"])
         out += f'''<article class="cat-card">
+  {photo(c["id"], cls="cat-photo", small=True)}
   <span class="cat-menu">{esc(c["menu"])}</span>
   <h3><a href="{href(c["id"])}">{esc(c["headline"])}</a></h3>
   <ul class="cat-events">{evs}</ul>
@@ -232,7 +252,7 @@ def home(href):
     packages = "".join(f'<article class="service package"><span class="pkg-num">0{i+1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for i, (t, d) in enumerate(PACKAGES))
     steps = "".join(f'<li class="step-card"><span class="step-num">{i+1}</span><p><strong>{esc(t)}</strong> {esc(d)}</p></li>' for i, (t, d) in enumerate(HOW_STEPS))
     also = "".join(f'<article class="service">{STAR}<h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for t, d in WHO_ALSO)
-    evrows = "".join(f'<div class="ev-row"><dt><a href="{href(cid)}">{esc(label)}</a></dt><dd>{" &middot; ".join(esc(e) for e in evs)}</dd></div>' for label, cid, evs in EVENTS_HOME)
+    evrows = "".join(f'<div class="ev-row">{photo(cid, cls="ev-thumb", small=True)}<dt><a href="{href(cid)}">{esc(label)}</a></dt><dd>{" &middot; ".join(esc(e) for e in evs)}</dd></div>' for label, cid, evs in EVENTS_HOME)
     pillars = "".join(f'<div class="pillar"><span class="num">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(PILLARS))
     return f'''<section class="hero">
   <div class="wrap hero-inner">
@@ -388,7 +408,7 @@ def services(href):
       <h3 class="feat-title">Key features</h3>
       <ul class="features">{feats}</ul>
     </div>
-    {media(s["media"])}
+    {photo(s["id"], sizes="(max-width: 900px) 100vw, 560px")}
   </div>
 </section>'''
     return f'''{page_hero("Services", "Our Services", HERITAGE)}
@@ -414,7 +434,7 @@ def event_block(e):
     label = "Event contacts" if len(e["contacts"]) > 1 else "Event contact"
     contacts = " ".join(mail(c) for c in e["contacts"])
     rows += f'<div><dt>{label}</dt><dd>{contacts}</dd></div>'
-    med = media(e["media"]) if e["media"] else ""
+    med = photo(e["anchor"])
     return f'''<article class="event-block" id="{e["anchor"]}">
   <h2>{esc(e["title"])}</h2>
   <div class="event-grid">
@@ -672,6 +692,10 @@ def build_site():
     open(os.path.join(SITE, "assets", "img", "propodium-logo-dark-bg.svg"), "w").write(logo_dark)
     open(os.path.join(SITE, "favicon.svg"), "w").write(icon_svg)
     shutil.copy(SDS_SYMBOL, os.path.join(SITE, "assets", "img", "sds-symbol.png"))
+    os.makedirs(os.path.join(SITE, "assets", "img", "photos"))
+    for key in PHOTOS:
+        for w in (640, 1200):
+            shutil.copy(os.path.join(PHOTO_DIR, f"{key}-{w}.webp"), os.path.join(SITE, "assets", "img", "photos"))
     for src, dst in [("icon-32.png", "favicon-32.png"), ("icon-180.png", "apple-touch-icon.png"),
                      ("icon-512.png", "assets/img/propodium-icon-512.png"), ("logo-dark-1200.png", "assets/img/og-image.png")]:
         shutil.copy(os.path.join(IN, src), os.path.join(SITE, dst))
@@ -679,6 +703,7 @@ def build_site():
         depth = f.count("/")
         pre = "../" * depth
         href = site_href(depth, pid)
+        IMG["pre"], IMG["inline"] = pre, False
         url = DOMAIN + "/" + ("" if f == "index.html" else f)
         html = f'''<!doctype html>
 <html lang="en">
@@ -732,6 +757,7 @@ def build_preview():
     fav = "data:image/svg+xml;base64," + base64.b64encode(icon_svg.encode()).decode()
     sds = "data:image/png;base64," + base64.b64encode(open(SDS_SYMBOL, "rb").read()).decode()
     pages = ""
+    IMG["pre"], IMG["inline"] = "", True
     for pid in PAGES:
         pages += f'<div id="page-{pid}" class="page"{" hidden" if pid != "home" else ""}>\n{header(pid, href)}\n<main>\n{body_for(pid, href, True)}\n</main>\n{footer(href, sds)}\n</div>\n'
     html = f'''<title>Pro Podium Events Site</title>
