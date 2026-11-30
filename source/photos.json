@@ -1,39 +1,176 @@
 {
- "executive-vip": {"alt": "Black luxury SUV waiting at the entrance of an upscale building at dusk"},
- "on-site-coordinators": {"alt": "Event staff in black STAFF shirts working at a venue"},
- "airport-greeters": {"alt": "Travelers with luggage walking through a sunlit airport terminal"},
- "group-transportation": {"alt": "Black executive shuttle buses parked on a city street"},
- "ev-motorsport": {"alt": "Race car in motion blur on a track"},
- "ev-sports": {"alt": "Packed football stadium at night seen from the upper tier"},
- "ev-festivals": {"alt": "Concert crowd facing a stage lit in purple and blue"},
- "ev-business": {"alt": "Conference audience seated in a dark hall"},
- "ev-government": {"alt": "Government building with a large dome in evening light"},
- "f1-austin": {"alt": "Aerial view of downtown Austin and the Congress Avenue Bridge"},
- "f1-miami": {"alt": "Miami skyline across the water at dusk"},
- "f1-montreal": {"alt": "Downtown Montreal skyline seen from Mount Royal"},
- "f1-las-vegas": {"alt": "Las Vegas Strip at night with fountains and city lights"},
- "f1-mexico-city": {"alt": "Mexico City skyline at sunset"},
- "f1-sao-paulo": {"alt": "São Paulo skyline and cable-stayed bridge over the Pinheiros river"},
- "nascar": {"alt": "Stock car on an oval track in front of the grandstands"},
- "super-bowl": {"alt": "Modern stadium exterior at twilight"},
- "fifa-world-cup": {"alt": "Packed football stadium under floodlights at night"},
- "fifa-womens-world-cup": {"alt": "Sugarloaf Mountain and Guanabara Bay in Rio de Janeiro at sunset"},
- "nba-all-star": {"alt": "Basketball hoop and net in warm light"},
- "pga": {"alt": "Golf green with a pin flag and trees"},
- "kentucky-derby": {"alt": "Racehorses and jockeys rounding a dirt-track turn"},
- "sxsw": {"alt": "Downtown Austin towers at night"},
- "acl-fest": {"alt": "Outdoor music festival crowd on the grass in front of a large stage"},
- "oscars": {"alt": "Red carpet running through a grand marble hallway"},
- "coachella": {"alt": "Festivalgoers in a hazy golden desert sunset"},
- "cannes": {"alt": "Cannes seafront with beach, palm trees and calm sea"},
- "lollapalooza-usa": {"alt": "Chicago skyline over a park at dusk"},
- "lollapalooza-brazil": {"alt": "Concert crowd with raised hands facing a lit stage"},
- "monaco-yacht-show": {"alt": "Aerial view of Monaco harbour filled with superyachts"},
- "ces": {"alt": "Las Vegas Strip at twilight"},
- "davos": {"alt": "Snowy Alpine town at blue hour surrounded by mountains"},
- "imex": {"alt": "Empty modern exhibition hall"},
- "tomorrowx": {"alt": "Audience watching a speaker on a bright conference stage"},
- "money2020": {"alt": "Las Vegas resort towers under a pink sunset"},
- "g7-g20": {"alt": "Row of national flags in front of a glass building"},
- "un-general-assembly": {"alt": "Lower Manhattan skyline across the Hudson River at golden hour"}
+ "executive-vip": {
+  "alt": "Black luxury SUV waiting at the entrance of an upscale building at dusk"
+ },
+ "on-site-coordinators": {
+  "alt": "Event staff in black STAFF shirts working at a venue"
+ },
+ "airport-greeters": {
+  "alt": "Travelers with luggage walking through a sunlit airport terminal"
+ },
+ "group-transportation": {
+  "alt": "Black executive shuttle buses parked on a city street"
+ },
+ "f1-austin": {
+  "alt": "Formula 1 cars racing at Circuit of the Americas during the 2021 United States Grand Prix",
+  "author": "rsyphotography",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_United_States_Grand_Prix_15.jpg"
+ },
+ "f1-miami": {
+  "alt": "Starting grid and packed grandstands at the 2025 Miami Grand Prix",
+  "author": "Bassfish22",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_three_rows_of_the_grid_ahead_of_the_race_start_miami_gp_2025.jpg"
+ },
+ "f1-montreal": {
+  "alt": "Opening lap of the 2025 Canadian Grand Prix at Circuit Gilles Villeneuve",
+  "author": "Bassfish22",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Opening_lap_of_the_2025_Canadian_Grand_Prix_(cropped).jpg"
+ },
+ "f1-las-vegas": {
+  "alt": "Night race grid and grandstands at the Las Vegas Grand Prix",
+  "author": "U.S. Department of Homeland Security",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54941208862).jpg"
+ },
+ "f1-mexico-city": {
+  "alt": "Fans filling the Foro Sol stadium section at the 2017 Mexican Grand Prix",
+  "author": "Gobierno CDMX",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:F1_2017_-i---i-_(24222724938).jpg"
+ },
+ "f1-sao-paulo": {
+  "alt": "Cars and crowds at Interlagos during the 2022 São Paulo Grand Prix",
+  "author": "Governo do Estado de São Paulo",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:F%C3%B3rmula_1_Heineken_Grande_Pr%C3%AAmio_de_S%C3%A3o_Paulo_2022_(52497099897).jpg"
+ },
+ "nascar": {
+  "alt": "NASCAR Cup Series cars racing in front of a full grandstand at Auto Club Speedway",
+  "author": "U.S. Air Force, Joseph Juarez Sr.",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:NASCAR_(3085345).jpeg"
+ },
+ "super-bowl": {
+  "alt": "Packed stadium before kickoff of Super Bowl LII in 2018",
+  "author": "Quintin3265",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Super_Bowl_LII_pregame.jpg"
+ },
+ "fifa-world-cup": {
+  "alt": "The 2014 FIFA World Cup final at the Maracanã stadium at night",
+  "author": "Danilo Borges / copa2014.gov.br",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Germany_and_Argentina_face_off_in_the_final_of_the_World_Cup_2014_-2014-07-13_(5).jpg"
+ },
+ "fifa-womens-world-cup": {
+  "alt": "Stadium Australia before the 2023 FIFA Women's World Cup final",
+  "author": "Storm machine",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023FWWC_Final_(stadium).jpg"
+ },
+ "nba-all-star": {
+  "alt": "Arena view of the 2022 NBA All-Star Game in Cleveland",
+  "author": "Erik Drost",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NBA_All-Star_Game_2022_Cleveland_(51916708715).jpg"
+ },
+ "pga": {
+  "alt": "Spectators following play on the course at the 2009 PGA Championship",
+  "author": "Karyn Wagner Pierpont",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PGA_Championship_-_2009_-_Jim_Furyk_on_18_(3815086573).jpg"
+ },
+ "kentucky-derby": {
+  "alt": "Horses racing at Churchill Downs during the 2014 Kentucky Derby",
+  "author": "Bill Brine",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kentucky_Derby_2014-0214.jpg"
+ },
+ "g7-g20": {
+  "alt": "Plenary session of the 2025 G20 Summit in Johannesburg",
+  "author": "Lauren Hurley / No 10 Downing Street",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_attends_G20_Summit_in_South_Africa_(54940465897).jpg"
+ },
+ "un-general-assembly": {
+  "alt": "The United Nations General Assembly hall during the 2016 general debate",
+  "author": "Beto Barata / PR",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:20_09_2016_-_Abertura_do_Debate_Geral_da_71%C2%AA_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_-_ONU_(36319830280).jpg"
+ },
+ "sxsw": {
+  "alt": "Audience at a SXSW 2025 panel session in Austin",
+  "author": "NASA / Bill Ingalls",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Artemis_II_Crew_Share_the_Adventure_at_SXSW_(NHQ202503070011).jpg"
+ },
+ "acl-fest": {
+  "alt": "Crowd in front of the main stage at Austin City Limits Music Festival 2015",
+  "author": "Anna Hanks",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crowd,_Austin_City_Limits_Music_Festival_2015-3390_(29612453302).jpg"
+ },
+ "oscars": {
+  "alt": "Red carpet set up outside the theatre for the 81st Academy Awards",
+  "author": "Greg in Hollywood",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_carpet_at_81st_Academy_Awards_in_Kodak_Theatre.jpg"
+ },
+ "coachella": {
+  "alt": "Festival crowd near the main stage at Coachella 2018",
+  "author": "Raph_PH",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coachella18W1_(40250487740).jpg"
+ },
+ "cannes": {
+  "alt": "Guests on the red carpet at the Palais des Festivals during the Cannes Film Festival",
+  "author": "tangi_bertin",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:People_on_Cannes_red_carpet.jpg"
+ },
+ "lollapalooza-usa": {
+  "alt": "Lollapalooza crowd in Grant Park with the Chicago skyline behind",
+  "author": "Lacrossewi",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lollapalooza_Chicago_Skyline.jpg"
+ },
+ "lollapalooza-brazil": {
+  "alt": "Night view of the stages and crowds at Lollapalooza Brasil 2014 in Interlagos",
+  "author": "Liliane Callegari",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lollapalooza_2014_(13705549643).jpg"
+ },
+ "monaco-yacht-show": {
+  "alt": "Superyachts on display in Port Hercule at the Monaco Yacht Show 2022",
+  "author": "102Legobrick",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MYS_2022_2.jpg"
+ },
+ "ces": {
+  "alt": "Crowded show floor in the Central Hall at CES in Las Vegas",
+  "author": "The Conmunity - Pop Culture Geek",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:CES_2012_central_hall_floor_(6764012529).jpg"
+ },
+ "davos": {
+  "alt": "Congress Hall before the opening session of the 2026 World Economic Forum Annual Meeting in Davos",
+  "author": "Presidencia de la República del Ecuador, Isaac Castillo",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:FORO_INAUGURAL_POR_EL_PRESIDENTE_DE_LA_CONFEDERACI%C3%93N_SUIZA_Y_EL_PRESIDENTE_DEL_FORO_ECON%C3%93MICO_MUNDIAL._DAVOS,_20_DE_ENERO_DE_2026._(55051409306).jpg"
+ },
+ "imex": {
+  "alt": "Visitors walking the exhibition aisles at IMEX 2019",
+  "author": "Toerisme Vlaanderen",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:IMEX_2019_(47941612152).jpg"
+ },
+ "money2020": {
+  "alt": "Attendees in the expo hall at Money20/20 Europe 2023",
+  "author": "GVLJ1983",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Attendees_at_Money20-20_Amsterdam_2023.jpg"
+ }
 }
