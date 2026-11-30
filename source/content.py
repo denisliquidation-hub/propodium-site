@@ -290,3 +290,39 @@ NETWORK_TEXT = "We work with trusted partners across the U.S. to deliver premium
 FINAL_TITLE = "Let's plan your event's ground operations."
 FINAL_TEXT = "Tell us about your event and we'll send you a free ground plan."
 CTA_BUTTON = "Request a free ground plan"
+
+
+# ---------- FAQ (Nov 30, 2026). Answers only restate what the site already says. ----------
+FAQ_TITLE = "Frequently asked questions"
+FAQ = [
+    ("What does Pro Podium Events & Hospitality do?",
+     "We are the ground operations team behind your event: VIP and corporate hospitality arrivals, airport greeters, "
+     "on-site coordinators and executive transportation, handled from first arrival to last departure."),
+    ("What services do you offer?",
+     "Four services: Executive & VIP Transportation, On-Site Event Coordinators, Airport Greeters & FBO Meet-and-Greet, "
+     "and Group Transportation & Shuttle Logistics."),
+    ("Which events do you support?",
+     "Since 2019, Pro Podium Events has supported guest transportation and on-site operations at motorsport events such as "
+     "Formula 1 and NASCAR, major sporting events such as the Super Bowl and the FIFA World Cup, festivals, film and culture, "
+     "corporate conferences and trade shows, and diplomatic and global summits."),
+    ("Where do you operate?",
+     "We support events in the United States, Mexico, Canada and Brazil. Our Events page lists the event destinations we cover."),
+    ("Who do you work with?",
+     "Event organizers, such as directors of operations, hospitality leads and producers, plus hospitality companies and agencies "
+     "and event-transport companies."),
+    ("Do you compete with event-transport companies?",
+     "No. We don't compete with the companies we support. We work alongside them as an extension of their team."),
+    ("How does it work?",
+     "Share your event: send us the dates, venues and guest list. We build your ground plan with arrivals, vehicles, greeters "
+     "and coordinators, at no cost. Then we run it and deliver a full report."),
+    ("Is the ground plan really free?",
+     "Yes. We map out your arrivals, vehicles, greeters and coordinators in a ground plan at no cost."),
+    ("What do your packages include?",
+     "We offer VIP & Hospitality Arrival, Talent & Executive Movement, and Full Event Ground Operations. Every package includes "
+     "a pre-event logistics plan and a post-event report."),
+    ("Do you handle private jet and FBO arrivals?",
+     "Yes. Our Airport Greeters cover commercial terminals and private FBOs, with real-time flight and tail-number monitoring, "
+     "luggage porter coordination and an escort to the waiting vehicle."),
+    ("How can I contact Pro Podium Events?",
+     "Email info@propodiumevents.com or call (737) 202-7261, or request a free ground plan on our Contact page."),
+]

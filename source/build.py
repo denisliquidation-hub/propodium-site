@@ -42,6 +42,20 @@ if (/(^|\\.)propodiumevents\\.com$/.test(location.hostname)) {{
 }}
 </script>'''
 
+# Microsoft Clarity (heatmaps + session recordings). Set CLARITY_ID to the
+# project ID from clarity.microsoft.com; empty = no tag. Public domain only.
+CLARITY_ID = ""
+CLARITY_TAG = (f'''<script>
+if (/(^|\\.)propodiumevents\\.com$/.test(location.hostname)) {{
+  (function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{CLARITY_ID}");
+}}
+</script>''' if CLARITY_ID else "")
+
+# IndexNow (Bing, Yandex, Seznam...): the key file /<key>.txt must stay on the site.
+INDEXNOW_KEY = "d7443314fabd172aeec2f399cc7619cc"
+
 def ph(v):
     return f'<span class="placeholder">{v}</span>'
 
@@ -379,6 +393,8 @@ def home(href):
   </div>
 </section>
 
+{faq_section()}
+
 <section class="cta final-cta" id="contact-us">
   <div class="wrap cta-inner">
     <div>
@@ -387,6 +403,18 @@ def home(href):
       <ul class="cta-lines"><li><span>Email</span> {mail(EMAIL)}</li><li><span>Phone</span> {tel()}</li></ul>
     </div>
     <a class="btn btn-ink" href="{href("contact")}">{CTA_BUTTON}</a>
+  </div>
+</section>'''
+
+def faq_section():
+    items = "".join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)
+    return f'''<section class="section tint" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{STAR}FAQ</span>
+      <h2>{FAQ_TITLE}</h2>
+    </div>
+    <div class="faq">{items}</div>
   </div>
 </section>'''
 
@@ -690,8 +718,12 @@ def jsonld():
     data = {"@context": "https://schema.org", "@type": "Organization", "name": NAME,
             "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/propodium-icon-512.png",
             "slogan": "The Support Behind Every Great Event.", "foundingDate": "2019",
-            "description": PAGES["home"][2]}
-    return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+            "description": PAGES["home"][2],
+            "email": EMAIL, "telephone": "+1-737-202-7261"}
+    faq = {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    return ('<script type="application/ld+json">' + json.dumps(data) + '</script>\n'
+            '<script type="application/ld+json">' + json.dumps(faq) + '</script>')
 
 def site_href(depth, cur=None):
     pre = "../" * depth
@@ -733,6 +765,7 @@ def build_site():
 <head>
 <meta charset="utf-8">
 {GA_TAG}
+{CLARITY_TAG}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{a(title)}</title>
 <meta name="description" content="{a(desc)}">
@@ -765,6 +798,8 @@ def build_site():
 </html>
 '''
         open(os.path.join(SITE, f), "w").write(html)
+    open(os.path.join(SITE, f"{INDEXNOW_KEY}.txt"), "w").write(INDEXNOW_KEY)
+    open(os.path.join(SITE, "llms.txt"), "w").write(llms_txt())
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     urls = "".join(f"  <url><loc>{DOMAIN}/{'' if v[0] == 'index.html' else v[0]}</loc></url>\n" for v in PAGES.values())
     open(os.path.join(SITE, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
@@ -773,6 +808,20 @@ def build_site():
         "background_color": "#0A1C21", "theme_color": "#0A1C21",
         "icons": [{"src": "/assets/img/propodium-icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}, indent=2))
+
+def llms_txt():
+    page = lambda pid: DOMAIN + "/" + ("" if PAGES[pid][0] == "index.html" else PAGES[pid][0])
+    lines = [f"# {NAME}", "", f"> {PAGES['home'][2]}", "",
+             HERITAGE + f" Contact: {EMAIL}, {PHONE}.", "", "## Services", ""]
+    lines += [f"- [{s['name']}]({page('services')}#{s['id']}): {s['sub']}" for s in SERVICES]
+    lines += ["", "## Events", "", f"- [All events]({page('events')}): {EVENTS_INTRO}"]
+    lines += [f"- [{c['headline']}]({DOMAIN}/{c['file']}): {c['intro']}" for c in CATS]
+    lines += ["", "## FAQ", ""]
+    lines += [f"- {q} {a}" for q, a in FAQ]
+    lines += ["", "## Company", "", f"- [About]({page('about')}): {PAGES['about'][2]}",
+              f"- [Partners]({page('partners')}): {PAGES['partners'][2]}",
+              f"- [Contact]({page('contact')}): {PAGES['contact'][2]}", ""]
+    return "\n".join(lines)
 
 def build_preview():
     href = lambda p, anchor=None: "#" + p + ("/" + anchor if anchor else "")
