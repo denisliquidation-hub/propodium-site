@@ -27,6 +27,21 @@ STAR = '<span class="star" aria-hidden="true"></span>'
 # "Made by" credit in the footer bottom bar: Selena Digital Systems symbol
 SDS_SYMBOL = os.path.join(BASE, "sds-symbol.png")
 
+# Google Analytics 4 (property "Pro Podium Events"). Loads only on the public
+# domain, so visits to the Railway test link don't count in the reports.
+GA_ID = "G-ZX0SN13VWN"
+GA_TAG = f'''<script>
+if (/(^|\\.)propodiumevents\\.com$/.test(location.hostname)) {{
+  var ga = document.createElement("script"); ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id={GA_ID}";
+  document.head.appendChild(ga);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){{window.dataLayer.push(arguments);}};
+  gtag("js", new Date());
+  gtag("config", "{GA_ID}");
+}}
+</script>'''
+
 def ph(v):
     return f'<span class="placeholder">{v}</span>'
 
@@ -669,6 +684,7 @@ def build_site():
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{GA_TAG}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{a(title)}</title>
 <meta name="description" content="{a(desc)}">
