@@ -501,3 +501,16 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .faq-item[open] summary::after { content: "\2212"; }
 .faq-item summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: var(--radius); }
 .faq-item p { margin: 0; padding: 0 22px 20px; color: var(--slate); }
+
+/* Dec 6: event pages + breadcrumb */
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: .88rem; color: #9FB3BD; }
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: #5D6B78; }
+.crumbs a { color: var(--teal-light); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current] { color: #C9D6DA; }
+.event-block > h2 .ev-title-link { color: inherit; text-decoration: none; }
+.event-block > h2 .ev-title-link:hover { color: var(--teal); }
+.ev-page-link { margin: 20px 0 0; }
+.event-page .event-block { padding-block: 0; border-bottom: 0; }
+.event-page .details { top: 100px; }
+.partner-years { color: var(--ink); margin-top: 12px; }
