@@ -81,7 +81,7 @@ p { margin: 0; }
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
-.brand svg { height: 44px; width: auto; display: block; }
+.brand svg { height: 50px; width: auto; display: block; }
 .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
   font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; color: #D5E1E4;
@@ -106,7 +106,7 @@ p { margin: 0; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 14px 8px; border-radius: 8px; }
   .nav-links .btn { margin: 8px 0 0; }
-  .brand svg { height: 38px; }
+  .brand svg { height: 44px; }
 }
 
 /* Hero */
@@ -253,6 +253,9 @@ p { margin: 0; }
 .prose .signoff { font-family: var(--font-display); font-weight: 700; font-style: italic; color: var(--teal); font-size: 1.15rem; margin-top: 8px; }
 .aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 100px); background: var(--paper); border-radius: var(--radius); padding: 28px; display: grid; gap: 22px; }
 .aside dl { margin: 0; display: grid; gap: 18px; }
+.aside-logo { width: 168px; height: auto; display: block; }
+.brand-banner { margin: 4px 0 0; border-radius: var(--radius); overflow: hidden; background: #03051A; }
+.brand-banner img { display: block; width: 100%; height: auto; }
 .aside dt { font-family: var(--font-display); font-weight: 600; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); }
 .aside dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } .aside { position: static; } }
@@ -290,7 +293,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 /* Footer */
 .site-footer { background: var(--night); color: #AFC0C6; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: 64px 40px; }
-.footer-grid .brand svg { height: 48px; }
+.footer-grid .brand svg { height: 104px; }
 .footer-grid p { margin-top: 16px; max-width: 26em; }
 .footer-grid h4 { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--white); font-weight: 600; margin-bottom: 14px; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

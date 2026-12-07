@@ -14,14 +14,20 @@ NAME = "Pro Podium Events & Hospitality"
 NAME_HTML = "Pro Podium Events &amp; Hospitality"
 TAGLINE = "The support behind every great event."
 
-logo_light = open(os.path.join(IN, "logo-cores.svg")).read()
+# Brand logos (Dec 2026): vector versions of the logo files Denis sent.
+BRAND = os.path.join(BASE, "brand")
+def brand(f): return open(os.path.join(BRAND, f)).read()
+logo_light = brand("logo-horizontal.svg")          # horizontal, light ground
+logo_dark = brand("logo-horizontal-dark.svg")      # horizontal, dark ground (header)
+logo_stacked = brand("logo-stacked.svg")           # stacked, light ground
+logo_stacked_dark = brand("logo-stacked-dark.svg") # stacked, dark ground (footer)
 icon_svg = open(os.path.join(IN, "icone.svg")).read()
-# dark-background variant: same paths, brand's dark-ground fills
-logo_dark = (logo_light.replace('fill="#0E9F9C"', 'fill="#2CD4CF"')
-                       .replace('fill="#14202B"', 'fill="#FFFFFF"')
-                       .replace('fill="#F2B705"', 'fill="#FFC61A"')
-                       .replace('fill="#5D6B78"', 'fill="#9FB3BD"'))
-logo_inline = re.sub(r'<title>.*?</title>', '', logo_dark).replace(' width="297" height="82"', '').replace('role="img" aria-label="ProPodium Events"', 'aria-hidden="true" focusable="false"')
+def inline_svg(svg):
+    svg = re.sub(r'<title>.*?</title>', '', svg)
+    return svg.replace('role="img" aria-label="Pro Podium Events &amp; Hospitality"', 'aria-hidden="true" focusable="false"')
+logo_inline = inline_svg(logo_dark)
+logo_footer_inline = inline_svg(logo_stacked_dark)
+GLOBE_ALT = "Pro Podium Events &amp; Hospitality logo beside a globe with routes linking cities"
 
 STAR = '<span class="star" aria-hidden="true"></span>'
 # "Made by" credit in the footer bottom bar: Selena Digital Systems symbol
@@ -84,6 +90,14 @@ def photo_src(key, w):
     if IMG["inline"]:
         return "data:image/webp;base64," + base64.b64encode(open(os.path.join(PHOTO_DIR, f), "rb").read()).decode()
     return f'{IMG["pre"]}assets/img/photos/{f}'
+
+BRAND_FILES = {"globe-banner-900.webp": "globe-banner-900.webp", "globe-banner-1600.webp": "globe-banner-1600.webp",
+               "propodium-logo-stacked.svg": "logo-stacked.svg"}
+def brand_src(name):
+    if IMG["inline"]:
+        mime = "image/svg+xml" if name.endswith(".svg") else "image/webp"
+        return f"data:{mime};base64," + base64.b64encode(open(os.path.join(BRAND, BRAND_FILES[name]), "rb").read()).decode()
+    return f'{IMG["pre"]}assets/img/{name}'
 
 def lic_url(lic):
     m = re.match(r"CC (BY(?:-SA)?) ([0-9.]+)", lic or "")
@@ -212,7 +226,7 @@ def footer(href, sds_src):
     return f'''<footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="{href("home")}"><span class="sr-only">{NAME_HTML} home</span>{logo_inline}</a>
+      <a class="brand brand-stacked" href="{href("home")}"><span class="sr-only">{NAME_HTML} home</span>{logo_footer_inline}</a>
       <p><strong class="footer-tag">The Support Behind Every Great Event.</strong> {HERITAGE}</p>
     </div>
     <div>
@@ -472,11 +486,13 @@ def about(href):
     <ul>{svc}</ul>
     <h2>Where we work</h2>
     <p>Across the United States, Mexico, Canada, and Brazil, for corporate events, conferences, concerts, motorsport, car and motorcycle shows, and major sporting events.</p>
+    <figure class="brand-banner"><img src="{brand_src("globe-banner-1600.webp")}" srcset="{brand_src("globe-banner-900.webp")} 900w, {brand_src("globe-banner-1600.webp")} 1600w" sizes="(max-width: 900px) 100vw, 680px" width="1600" height="901" alt="{GLOBE_ALT}" loading="lazy" decoding="async"></figure>
     <h2>Our approach</h2>
     <p>We don&rsquo;t compete with the companies we support. We work alongside them as an extension of their team, bringing experience, reliability, and a hospitality-first mindset to every event.</p>
     <p class="signoff">Pro Podium Events. The Support Behind Every Great Event.</p>
   </div>
   <aside class="aside" aria-label="At a glance">
+    <img class="aside-logo" src="{brand_src("propodium-logo-stacked.svg")}" width="196" height="108" alt="{NAME_HTML}">
     <dl>
       <div><dt>Supporting events since</dt><dd>2019</dd></div>
       <div><dt>Countries</dt><dd>United States, Mexico, Canada, Brazil</dd></div>
@@ -852,7 +868,7 @@ def page_ld(pid):
 
 def jsonld():
     data = {"@context": "https://schema.org", "@type": "Organization", "@id": ORG_ID, "name": NAME,
-            "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/propodium-icon-512.png",
+            "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/propodium-logo-stacked.png",
             "slogan": "The Support Behind Every Great Event.", "foundingDate": "2019",
             "description": PAGES["home"][2],
             "email": EMAIL, "telephone": "+1-737-202-7261"}
@@ -881,6 +897,11 @@ def build_site():
     open(os.path.join(SITE, "assets", "js", "main.js"), "w").write(JS_COMMON + JS_REVIEW_COMMON + JS_FORM_SITE + JS_REVIEW_SITE)
     open(os.path.join(SITE, "assets", "img", "propodium-logo.svg"), "w").write(logo_light)
     open(os.path.join(SITE, "assets", "img", "propodium-logo-dark-bg.svg"), "w").write(logo_dark)
+    open(os.path.join(SITE, "assets", "img", "propodium-logo-stacked.svg"), "w").write(logo_stacked)
+    open(os.path.join(SITE, "assets", "img", "propodium-logo-stacked-dark-bg.svg"), "w").write(logo_stacked_dark)
+    for src, dst in [("globe-banner-900.webp", "globe-banner-900.webp"), ("globe-banner-1600.webp", "globe-banner-1600.webp"),
+                     ("logo-stacked-600.png", "propodium-logo-stacked.png"), ("og-image.jpg", "og-image.jpg")]:
+        shutil.copy(os.path.join(BRAND, src), os.path.join(SITE, "assets", "img", dst))
     open(os.path.join(SITE, "favicon.svg"), "w").write(icon_svg)
     shutil.copy(SDS_SYMBOL, os.path.join(SITE, "assets", "img", "sds-symbol.png"))
     os.makedirs(os.path.join(SITE, "assets", "img", "photos"))
@@ -888,7 +909,7 @@ def build_site():
         for w in (640, 1200):
             shutil.copy(os.path.join(PHOTO_DIR, f"{key}-{w}.webp"), os.path.join(SITE, "assets", "img", "photos"))
     for src, dst in [("icon-32.png", "favicon-32.png"), ("icon-180.png", "apple-touch-icon.png"),
-                     ("icon-512.png", "assets/img/propodium-icon-512.png"), ("logo-dark-1200.png", "assets/img/og-image.png")]:
+                     ("icon-512.png", "assets/img/propodium-icon-512.png")]:
         shutil.copy(os.path.join(IN, src), os.path.join(SITE, dst))
     for pid, (f, title, desc) in PAGES.items():
         depth = f.count("/")
@@ -912,7 +933,10 @@ def build_site():
 <meta property="og:title" content="{a(title)}">
 <meta property="og:description" content="{a(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/assets/img/og-image.png">
+<meta property="og:image" content="{DOMAIN}/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="{GLOBE_ALT}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{pre}favicon-32.png" sizes="32x32" type="image/png">
