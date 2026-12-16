@@ -741,10 +741,10 @@ def city_page(cid):
   <p>Every program includes a pre-event logistics plan and a post-event report.</p></div>
   <div class="services two">{services_cards(href)}</div>
 </div></section>
-<section class="section tint"><div class="wrap prose city-places">
+<section class="section tint"><div class="wrap"><div class="prose city-places">
   <h2>Airports and venues we cover in {esc(x["name"])}</h2>
   <ul>{places}</ul>
-</div></section>
+</div></div></section>
 {partner}
 <section class="cta cat-cta">
   <div class="wrap cta-inner">

@@ -523,6 +523,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .section.dark .ev-cities { color: #C9D6DA; }
 .section.dark .ev-cities a { color: var(--teal-light); }
 .page-hero p.hero-actions { margin-top: 24px; font-style: normal; }
+.city-places { max-width: none; }
 .city-places ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 620px) { .city-places ul { grid-template-columns: 1fr; } }
 .site-footer h4.footer-sub { margin-top: 22px; }
