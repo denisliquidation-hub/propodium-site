@@ -138,20 +138,21 @@ def photo(key, cls="photo", sizes="(max-width: 900px) 100vw, 760px", small=False
 # pid -> (file, title, description)
 PAGES = {
     # Titles and descriptions from the "SEO Audit and Recommendations" PDF (Dec 6, 2026)
-    "home": ("index.html", "Pro Podium Events | Event Ground Operations & Hospitality",
-             "VIP arrivals, airport greeters, on-site coordinators and executive transportation for F1, the Super Bowl and the FIFA World Cup. Request a free ground plan."),
+    # Dec 16 update: Home, Services and Partners titles moved toward commercial searches.
+    "home": ("index.html", "VIP Event Transportation & Ground Logistics | Pro Podium",
+             "VIP event transportation and ground logistics for F1, the Super Bowl and the FIFA World Cup: airport greeters, FBO meet-and-greet and on-site coordinators."),
     "about": ("about.html", "About Pro Podium | Event Ground Operations Since 2019",
               "Since 2019, Pro Podium supports event organizers, hospitality agencies and transport companies at F1, the Super Bowl and the FIFA World Cup."),
-    "services": ("services.html", "VIP Transportation, Greeters & Event Staff | Pro Podium",
-                 "Executive and VIP transportation, on-site event coordinators, airport greeters, FBO meet-and-greet and group shuttle logistics for major events."),
+    "services": ("services.html", "VIP Event Transportation, Greeters & Staff | Pro Podium",
+                 "VIP event transportation services, on-site transportation coordinators, airport greeters, FBO meet-and-greet and corporate shuttle logistics."),
     "events": ("events.html", "Event Support: F1, Super Bowl, FIFA World Cup | Pro Podium",
                "Ground operations at F1, NASCAR, the Super Bowl, FIFA World Cup, SXSW, CES, G7 and G20 and more, across the US, Mexico, Canada and Brazil."),
 }
 for c in CATS:
     _t = f'{c["headline"]} | Pro Podium Events & Hospitality'
     PAGES[c["id"]] = (c["file"], _t if len(_t) <= 60 else f'{c["headline"]} | Pro Podium Events', c["intro"])
-PAGES["partners"] = ("partners.html", "Event & Transportation Partners | Pro Podium Events",
-                     "Pro Podium works with trusted event and transportation partners, including Leo Limos, to deliver premium ground transportation at major events.")
+PAGES["partners"] = ("partners.html", "Event Logistics Partner for Agencies & DMCs | Pro Podium",
+                     "Event transportation partner for agencies, DMCs and event-transport companies: ground operations alongside your team, with partners like Leo Limos.")
 PAGES["contact"] = ("contact.html", "Contact | Pro Podium Events & Hospitality",
                     "Contact Pro Podium Events & Hospitality for executive transportation, on-site event coordination, airport greeters and group transportation.")
 CAT_BY_ID = {c["id"]: c for c in CATS}
@@ -196,6 +197,11 @@ for c in CATS:
         EVENT_PAGES[pid] = (c, e)
         PAGES[pid] = (f'events/{e["anchor"]}.html', event_title(e), event_desc(e))
 EVENT_PID = {e["anchor"]: pid for pid, (c, e) in EVENT_PAGES.items()}
+EVENT_BY_ANCHOR = {e["anchor"]: (c, e) for c in CATS for e in c["events"]}
+CITY_BY_ID = {}
+for _city in CITIES:
+    CITY_BY_ID[_city["id"]] = _city
+    PAGES[_city["id"]] = (_city["file"], _city["title"], _city["desc"])
 EVENT_PIDS = ["events"] + [c["id"] for c in CATS] + list(EVENT_PAGES)
 
 # ---------- shared parts ----------
@@ -223,6 +229,7 @@ def header(cur, href):
 
 def footer(href, sds_src):
     cats = "".join(f'<li><a href="{href(c["id"])}">{c["menu"]}</a></li>' for c in CATS)
+    cities = "".join(f'<li><a href="{href(x["id"])}">{x["name"]}</a></li>' for x in CITIES)
     return f'''<footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
@@ -242,6 +249,8 @@ def footer(href, sds_src):
     <div>
       <h4>Events</h4>
       <ul>{cats}</ul>
+      <h4 class="footer-sub">Cities</h4>
+      <ul>{cities}</ul>
     </div>
     <div>
       <h4>Contact</h4>
@@ -411,6 +420,7 @@ def home(href):
     </div>
     <dl class="ev-list">{evrows}</dl>
     <p class="ev-more"><a class="btn btn-ghost" href="{href("events")}">See 2027 events &rarr;</a></p>
+    <p class="ev-cities">Event transportation by city: {" &middot; ".join(f'<a href="{href(x["id"])}">{x["name"]}</a>' for x in CITIES)}</p>
     <p class="disclaimer">{esc(EVENTS_DISCLAIMER)}</p>
   </div>
 </section>
@@ -515,13 +525,13 @@ def services(href):
       <h2>{esc(s["headline"])}</h2>
       <p class="svc-sub">{esc(s["sub"])}</p>
       <p>{esc(s["body"])}</p>
-      <h3 class="feat-title">Key features</h3>
+      <h3 class="feat-title">{esc(s.get("feat_title", "Key features"))}</h3>
       <ul class="features">{feats}</ul>
     </div>
     {photo(s["id"], sizes="(max-width: 900px) 100vw, 560px")}
   </div>
 </section>'''
-    return f'''{page_hero("Services", "Our Services", HERITAGE)}
+    return f'''{page_hero("Services", "Our Event Transportation &amp; Ground Logistics Services", HERITAGE)}
 <nav class="jump" aria-label="Services on this page"><div class="wrap"><ul>{jump}</ul></div></nav>
 {blocks}
 {cta(href)}'''
@@ -532,6 +542,10 @@ def events(href):
   <div class="section-head"><span class="eyebrow">{STAR}2027 event deployments</span><h2>Explore by category</h2></div>
   <div class="cat-grid light">{category_cards(href)}</div>
 </div></section>
+<nav class="section other-cats" aria-label="Event logistics by city"><div class="wrap">
+  <span class="eyebrow">{STAR}Event logistics by city</span>
+  <ul class="chips">{city_chips(href)}</ul>
+</div></nav>
 {cta(href)}'''
 
 def event_inner(e, sizes="(max-width: 900px) 100vw, 760px"):
@@ -621,7 +635,7 @@ def event_page(pid):
 </section>
 <nav class="section other-cats" aria-label="More {esc(c["menu"])} events"><div class="wrap">
   <span class="eyebrow">{STAR}More {esc(c["menu"])} events</span>
-  <ul class="chips">{sib}<li><a href="{href(c["id"])}">All {esc(c["menu"])} events</a></li><li><a href="{href("events")}">All events</a></li></ul>
+  <ul class="chips">{sib}<li><a href="{href(c["id"])}">All {esc(c["menu"])} events</a></li>{"".join(f'<li><a href="{href(x["id"])}">{esc(x["name"])} event logistics</a></li>' for x in CITIES if any(a == e["anchor"] for a, _, _ in x["events"]))}<li><a href="{href("events")}">All events</a></li></ul>
 </div></nav>'''
     return body
 
@@ -632,6 +646,7 @@ def partners(href):
   {partner_card()}
   <div class="partner-soon">{STAR}More partners coming soon.</div>
 </div></section>
+{partners_b2b(href)}
 {cta(href)}'''
 
 def contact(href, preview):
@@ -673,11 +688,97 @@ def contact(href, preview):
   </form>
 </div></section>'''
 
+# ---------- Dec 16: city landing pages and partner (B2B) section ----------
+def city_chips(href):
+    return "".join(f'<li><a href="{href(x["id"])}">{esc(x["name"])} event transportation</a></li>' for x in CITIES)
+
+def city_event_rows(x):
+    rows = []
+    for anchor, label, detail_key in x["events"]:
+        c, e = EVENT_BY_ANCHOR[anchor]
+        if detail_key:
+            v = _detail(e, detail_key)
+            when, where = v.split(" — ")[0], (v.split(" — ")[1].split(".")[0] if " — " in v else f'{x["name"]}, {x["state"]}')
+        else:
+            when, where = _short_when(_detail(e, "Dates", "Date")), _detail(e, "Location")
+        rows.append((anchor, label or e["title"], when, where))
+    return rows
+
+def city_page(cid):
+    x = CITY_BY_ID[cid]
+    def body(href):
+        cards = ""
+        for anchor, label, when, where in city_event_rows(x):
+            link = href(EVENT_PID[anchor])
+            cards += f'''<article class="cat-card">
+  {photo(anchor, cls="cat-photo", small=True)}
+  <span class="cat-menu">{esc(when)}</span>
+  <h3><a href="{link}">{esc(label)}</a></h3>
+  <p>{esc(where)}</p>
+  <a class="more" href="{link}">Event page &rarr;</a>
+</article>'''
+        places = "".join(f"<li>{STAR}<span>{esc(pl)}</span></li>" for pl in x["places"])
+        others = "".join(f'<li><a href="{href(o["id"])}">{esc(o["name"])} event transportation</a></li>' for o in CITIES if o is not x)
+        partner = ""
+        if x["partner"]:
+            partner = f'''<section class="section"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">{STAR}Partner in {esc(x["name"])}</span><h2>Executive transportation partner in {esc(x["name"])}, {esc(x["state"])}</h2></div>
+  {partner_card()}
+</div></section>'''
+        return f'''<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{href("events")}">Events</a></li><li aria-current="page">{esc(x["name"])}</li></ol></nav>
+  <span class="eyebrow">{STAR}{esc(x["name"])}, {esc(x["state"])}</span>
+  <h1>{esc(x["h1"])}</h1>
+  <p class="plain">{esc(x["intro"])}</p>
+  <p class="hero-actions"><a class="btn btn-gold" href="{href("contact")}">{CTA_BUTTON}</a></p>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">{STAR}2027 events</span><h2>Events we support in {esc(x["name"])}</h2></div>
+  <div class="cat-grid light">{cards}</div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">{STAR}Services</span><h2>Event ground logistics in {esc(x["name"])}</h2>
+  <p>Every program includes a pre-event logistics plan and a post-event report.</p></div>
+  <div class="services two">{services_cards(href)}</div>
+</div></section>
+<section class="section tint"><div class="wrap prose city-places">
+  <h2>Airports and venues we cover in {esc(x["name"])}</h2>
+  <ul>{places}</ul>
+</div></section>
+{partner}
+<section class="cta cat-cta">
+  <div class="wrap cta-inner">
+    <div><h2>Planning an event in {esc(x["name"])}?</h2><p class="cta-contact">Tell us your dates, venues and guest list, and we will send you a free ground plan.</p></div>
+    <a class="btn btn-ink" href="{href("contact")}">{CTA_BUTTON}</a>
+  </div>
+</section>
+<nav class="section other-cats" aria-label="Other cities"><div class="wrap">
+  <span class="eyebrow">{STAR}More cities</span>
+  <ul class="chips">{others}<li><a href="{href("events")}">All events</a></li></ul>
+</div></nav>'''
+    return body
+
+def partners_b2b(href):
+    blocks = "".join(f'<article class="service">{STAR}<h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for t, d in PARTNERS_B2B)
+    return f'''<section class="section" id="for-agencies">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{STAR}For agencies &amp; DMCs</span>
+      <h2>{esc(PARTNERS_B2B_TITLE)}</h2>
+      <p>Pro Podium Events &amp; Hospitality supports event organizers, hospitality companies and agencies, and event-transport companies with VIP event transportation, airport greeters, on-site coordinators and group shuttle logistics.</p>
+    </div>
+    <div class="services three">{blocks}</div>
+    <p class="ev-cities">Event transportation by city: {" &middot; ".join(f'<a href="{href(x["id"])}">{x["name"]}</a>' for x in CITIES)} &middot; <a href="{href("events")}">all 2027 events</a></p>
+  </div>
+</section>'''
+
 BODIES = {"home": home, "about": about, "services": services, "events": events, "partners": partners}
 for _c in CATS:
     BODIES[_c["id"]] = category(_c["id"])
 for _pid in EVENT_PAGES:
     BODIES[_pid] = event_page(_pid)
+for _cid in CITY_BY_ID:
+    BODIES[_cid] = city_page(_cid)
 
 def body_for(pid, href, preview):
     return contact(href, preview) if pid == "contact" else BODIES[pid](href)
@@ -817,9 +918,12 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 ORG_ID = DOMAIN + "/#organization"
 COUNTRY_LD = [{"@type": "Country", "name": n} for n, _ in [("United States", 0), ("Mexico", 0), ("Canada", 0), ("Brazil", 0)]]
 
+def clean_path(f):
+    """Public URL path for a page file: index.html -> /, about.html -> /about (Dec 16: clean URLs)."""
+    return "/" if f == "index.html" else "/" + f[:-len(".html")]
+
 def page_url(pid):
-    f = PAGES[pid][0]
-    return DOMAIN + "/" + ("" if f == "index.html" else f)
+    return DOMAIN + clean_path(PAGES[pid][0])
 
 def ld(graph):
     org = {"@type": "Organization", "@id": ORG_ID, "name": NAME, "url": DOMAIN + "/"}
@@ -860,6 +964,23 @@ def page_ld(pid):
                     "description": PAGES[pid][2], "provider": {"@id": ORG_ID}, "areaServed": COUNTRY_LD,
                     "hasOfferCatalog": cat_catalog(c)},
                    crumbs_ld([("Events", page_url("events")), (c["menu"], page_url(pid))])])
+    if pid in CITY_BY_ID:
+        x = CITY_BY_ID[pid]
+        rows = city_event_rows(x)
+        return ld([{"@type": "Service", "name": x["h1"], "url": page_url(pid), "serviceType": [s["name"] for s in SERVICES],
+                    "description": x["desc"], "provider": {"@id": ORG_ID},
+                    "areaServed": {"@type": "City", "name": f'{x["name"]}, {x["state"]}'}},
+                   {"@type": "ItemList", "name": f'Events we support in {x["name"]}',
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": label, "url": page_url(EVENT_PID[a])}
+                                        for i, (a, label, _, _) in enumerate(rows)]},
+                   crumbs_ld([("Events", page_url("events")), (x["name"], page_url(pid))])])
+    if pid == "about":
+        return ld([{"@type": "AboutPage", "url": page_url("about"), "name": PAGES["about"][1], "about": {"@id": ORG_ID}}])
+    if pid == "contact":
+        return ld([{"@type": "ContactPage", "url": page_url("contact"), "name": PAGES["contact"][1], "about": {"@id": ORG_ID}}])
+    if pid == "partners":
+        return ld([{"@type": "WebPage", "url": page_url("partners"), "name": PAGES["partners"][1], "about": {"@id": ORG_ID},
+                    "mentions": {"@type": "Organization", "name": "Leo Limos", "url": "https://www.leolimos.com"}}])
     if pid in EVENT_PAGES:
         c, e = EVENT_PAGES[pid]
         return ld([event_service_ld(c, e),
@@ -871,25 +992,35 @@ def jsonld():
             "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/propodium-logo-stacked.png",
             "slogan": "The Support Behind Every Great Event.", "foundingDate": "2019",
             "description": PAGES["home"][2],
-            "email": EMAIL, "telephone": "+1-737-202-7261"}
+            "email": EMAIL, "telephone": "+1-737-202-7261", "areaServed": COUNTRY_LD,
+            "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "telephone": "+1-737-202-7261",
+                             "areaServed": ["US", "MX", "CA", "BR"], "availableLanguage": ["English"]},
+            "knowsAbout": ["VIP event transportation", "Event ground logistics", "Airport greeters", "FBO meet-and-greet",
+                           "On-site event coordination", "Group shuttle logistics"]}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "name": NAME, "url": DOMAIN + "/",
+            "publisher": {"@id": ORG_ID}}
     faq = {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     return ('<script type="application/ld+json">' + json.dumps(data) + '</script>\n'
+            '<script type="application/ld+json">' + json.dumps(site) + '</script>\n'
             '<script type="application/ld+json">' + json.dumps(faq) + '</script>')
 
-def site_href(depth, cur=None):
+def site_href(depth, cur=None, clean=True):
     pre = "../" * depth
     def href(pid, anchor=None):
         if pid == cur and anchor:
             return "#" + anchor
         f = PAGES[pid][0]
-        url = (pre or "./") if f == "index.html" else pre + f
+        if clean:
+            url = clean_path(f)
+        else:
+            url = (pre or "./") if f == "index.html" else pre + f
         return url + ("#" + anchor if anchor else "")
     return href
 
 def a(s): return s.replace("&", "&amp;")
 
-def build_site():
+def build_site(SITE=SITE, clean=True):
     if os.path.exists(SITE): shutil.rmtree(SITE)
     for d in ["assets/css", "assets/js", "assets/img", "events"]:
         os.makedirs(os.path.join(SITE, d))
@@ -914,9 +1045,9 @@ def build_site():
     for pid, (f, title, desc) in PAGES.items():
         depth = f.count("/")
         pre = "../" * depth
-        href = site_href(depth, pid)
+        href = site_href(depth, pid, clean)
         IMG["pre"], IMG["inline"] = pre, False
-        url = DOMAIN + "/" + ("" if f == "index.html" else f)
+        url = page_url(pid)
         html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -957,11 +1088,12 @@ def build_site():
 </body>
 </html>
 '''
+        os.makedirs(os.path.dirname(os.path.join(SITE, f)), exist_ok=True)
         open(os.path.join(SITE, f), "w").write(html)
     open(os.path.join(SITE, f"{INDEXNOW_KEY}.txt"), "w").write(INDEXNOW_KEY)
     open(os.path.join(SITE, "llms.txt"), "w").write(llms_txt())
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
-    urls = "".join(f"  <url><loc>{DOMAIN}/{'' if v[0] == 'index.html' else v[0]}</loc></url>\n" for v in PAGES.values())
+    urls = "".join(f"  <url><loc>{page_url(pid)}</loc></url>\n" for pid in PAGES)
     open(os.path.join(SITE, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     open(os.path.join(SITE, "site.webmanifest"), "w").write(json.dumps({
         "name": NAME, "short_name": "Pro Podium", "start_url": "/", "display": "browser",
@@ -970,12 +1102,14 @@ def build_site():
                   {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}, indent=2))
 
 def llms_txt():
-    page = lambda pid: DOMAIN + "/" + ("" if PAGES[pid][0] == "index.html" else PAGES[pid][0])
+    page = page_url
     lines = [f"# {NAME}", "", f"> {PAGES['home'][2]}", "",
              HERITAGE + f" Contact: {EMAIL}, {PHONE}.", "", "## Services", ""]
     lines += [f"- [{s['name']}]({page('services')}#{s['id']}): {s['sub']}" for s in SERVICES]
     lines += ["", "## Events", "", f"- [All events]({page('events')}): {EVENTS_INTRO}"]
-    lines += [f"- [{c['headline']}]({DOMAIN}/{c['file']}): {c['intro']}" for c in CATS]
+    lines += [f"- [{c['headline']}]({page_url(c['id'])}): {c['intro']}" for c in CATS]
+    lines += ["", "## Event logistics by city", ""]
+    lines += [f"- [{x['h1']}]({page_url(x['id'])}): {x['desc']}" for x in CITIES]
     lines += ["", "## Event pages", ""]
     lines += [f"- [{e['title']}]({page_url(pid)}): {PAGES[pid][2]}" for pid, (c, e) in EVENT_PAGES.items()]
     lines += ["", "## FAQ", ""]
@@ -1011,4 +1145,5 @@ def build_preview():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     build_site(); build_preview()
+    build_site(os.path.join(OUT, "test-html-links"), clean=False)
     print("ok")

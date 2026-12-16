@@ -8,24 +8,28 @@ SERVICES = [
        sub="Seamless point-to-point and dedicated charter logistics engineered for high-profile schedules.",
        body="When timelines are non-negotiable and privacy is paramount, Pro Podium Events delivers white-glove ground transportation tailored to executives, dignitaries, artists, and VIP guests. Operating with late-model luxury sedans, flagship SUVs, and executive Sprinters, our vetted chauffeurs are trained in defensive driving, diplomatic protocol, and strict NDA compliance. Every vehicle is staged ahead of schedule and monitored in real time by our central dispatch command.",
        features=["Late-model black-on-black fleet", "Chauffeurs in formal business attire", "Real-time GPS & flight tracking", "NDA-compliant discretion"],
+       feat_title="Key features of our VIP event transportation services",
        media="Black luxury SUV staged outside a private jet terminal or five-star hotel at dusk."),
   dict(id="on-site-coordinators", name="On-Site Event Coordinators",
        headline="Boots-on-the-Ground Command for Complex Event Logistics",
        sub="Dedicated transportation directors bridging the gap between venue operations, security, and fleet dispatch.",
        body="Even the best fleet fails without disciplined curb management. Our On-Site Event Coordinators embed directly into your production team to manage load-in/load-out zones, credentialed access, staging lots, and last-minute manifest changes. From multi-hotel corporate summits to restricted stadium perimeters, we serve as the single point of accountability on the tarmac and at the venue gates.",
        features=["Dedicated curb and staging management", "Direct liaison with venue security and police", "Live manifest adjustments", "Unified communication with dispatch"],
+       feat_title="What your on-site transportation coordinator handles",
        media="Event coordinator with a headset and tablet managing vehicle staging outside a major convention center or arena."),
   dict(id="airport-greeters", name="Airport Greeters & FBO Meet-and-Greet",
        headline="First-Class Arrival & Departure Management at Commercial Terminals and Private FBOs",
        sub="Eliminating airport friction from tarmac to vehicle.",
        body="Your guest’s event experience begins the moment they land. Pro Podium Events deploys uniformed Airport Greeters across commercial baggage claims, international customs exits, and private FBO terminals. We track incoming tails and commercial flights to the minute, coordinate luggage handling, and escort principals directly to their waiting vehicles—ensuring zero wait times and effortless transitions.",
        features=["Custom digital or branded signage", "Commercial terminal & private FBO coverage", "Real-time flight & tail-number monitoring", "Luggage porter coordination"],
+       feat_title="FBO meet-and-greet and private aviation ground logistics",
        media="Uniformed greeter holding a tablet or welcome sign inside a modern airport terminal or private FBO lounge."),
   dict(id="group-transportation", name="Group Transportation & Shuttle Logistics",
        headline="Scalable, Synchronized Movement for Delegations, Crews, and Corporate Groups",
        sub="High-capacity fleet solutions designed for efficiency, punctuality, and route optimization.",
        body="Moving 50 or 5,000 attendees requires engineered routing and disciplined timing. Pro Podium Events designs and executes custom shuttle loops, hotel-to-venue transfers, and off-site dinner movements using executive Sprinters, mini-coaches, and full-size motorcoaches. We analyze traffic patterns, road closures, and venue drop-off restrictions to keep your program running strictly on schedule.",
        features=["Custom route planning & traffic mitigation", "Sprinter vans, mini-coaches & motorcoaches", "Scheduled shuttle loops & manifests", "Dedicated group dispatchers"],
+       feat_title="Corporate summit shuttle logistics, built to scale",
        media="Lined-up fleet of luxury black Sprinter vans and executive coaches ready for group departure."),
 ]
 SVC = {s["name"]: s["id"] for s in SERVICES}
@@ -325,4 +329,59 @@ FAQ = [
      "luggage porter coordination and an escort to the waiting vehicle."),
     ("How can I contact Pro Podium Events?",
      "Email info@propodiumevents.com or call (737) 202-7261, or request a free ground plan on our Contact page."),
+]
+
+
+# ---------- Dec 16 SEO update: city pages and partner copy ----------
+# City pages only for cities the site already lists events in. Every fact below is
+# restated from the event copy above (venues, airports, HQ in Austin); nothing new.
+CITIES = [
+ dict(id="city-austin", file="locations/austin.html", name="Austin", state="TX", photo="f1-austin",
+  title="Austin Event Transportation & Ground Logistics | Pro Podium",
+  desc="Austin event transportation and ground logistics for F1 at COTA, SXSW, ACL Fest and TomorrowX: VIP transfers, AUS airport greeters and on-site coordinators.",
+  h1="Austin Event Transportation & Ground Logistics",
+  intro=("Headquartered in Austin, Pro Podium Events & Hospitality runs ground operations for the city's biggest weeks, "
+         "from Formula 1 at Circuit of The Americas to SXSW and ACL Fest. We handle VIP event transportation, airport greeters "
+         "at Austin-Bergstrom (AUS), on-site transportation coordinators and group shuttle logistics, working around "
+         "downtown street closures and race-week congestion."),
+  events=[("f1-austin", None, None), ("nascar", "NASCAR Cup Series at COTA", "COTA"), ("sxsw", None, None),
+          ("acl-fest", None, None), ("tomorrowx", None, None)],
+  places=["Austin-Bergstrom (AUS)", "Circuit of The Americas (COTA)", "Austin Convention Center", "Zilker Park", "Moody Center"],
+  partner=True),
+ dict(id="city-las-vegas", file="locations/las-vegas.html", name="Las Vegas", state="NV", photo="f1-las-vegas",
+  title="Las Vegas Event Transportation & Logistics | Pro Podium",
+  desc="Las Vegas corporate event chauffeurs and ground logistics for F1, CES, IMEX America and Money 20/20 USA: LAS and Henderson arrivals, shuttles and coordinators.",
+  h1="Las Vegas Corporate Event Transportation & Logistics",
+  intro=("Las Vegas brings together the night race on the Strip, CES, IMEX America and Money 20/20 USA. Pro Podium Events & Hospitality "
+         "provides executive and VIP transportation with vetted chauffeurs, airport greeters for arrivals at Harry Reid (LAS) and "
+         "private jet arrivals at Henderson, trade show delegate shuttles and on-site coordinators who know the Strip's barricade "
+         "protocols."),
+  events=[("f1-las-vegas", None, None), ("ces", None, None), ("imex", None, None), ("money2020", None, None),
+          ("nascar", "NASCAR Cup Series at Las Vegas Motor Speedway", "Las Vegas")],
+  places=["Harry Reid International Airport (LAS)", "Henderson private jet arrivals", "Las Vegas Strip", "Las Vegas Convention Center (LVCC)",
+          "Venetian Expo", "Mandalay Bay", "Las Vegas Motor Speedway"],
+  partner=False),
+ dict(id="city-miami", file="locations/miami.html", name="Miami", state="FL", photo="f1-miami",
+  title="Miami VIP Event Transportation & Logistics | Pro Podium",
+  desc="Miami VIP event logistics for the Miami Grand Prix and NASCAR at Homestead: MIA, FLL and OPF arrivals, luxury fleet staging and on-site coordinators.",
+  h1="Miami VIP Event Transportation & Logistics",
+  intro=("For the Miami Grand Prix and the NASCAR Championship Race at Homestead, Pro Podium Events & Hospitality coordinates VIP event "
+         "logistics across Miami-Dade and Broward counties: airport greeters for arrivals at MIA, FLL and OPF, luxury fleet staging, "
+         "police-escorted windows and on-site coordinators from first arrival to last departure."),
+  events=[("f1-miami", None, None), ("nascar", "NASCAR Championship Race at Homestead", "Championship Race")],
+  places=["Miami International (MIA)", "Fort Lauderdale (FLL)", "Opa-locka Executive (OPF)", "Miami International Autodrome at Hard Rock Stadium",
+          "Homestead-Miami Speedway"],
+  partner=False),
+]
+
+PARTNERS_B2B_TITLE = "An event logistics partner for agencies, DMCs and event-transport companies"
+PARTNERS_B2B = [
+ ("We work alongside you, not against you",
+  "We don't compete with the companies we support. We work alongside them as an extension of their team, so hospitality companies, "
+  "agencies and event-transport companies can add airport greeters, on-site coordinators and executive vehicles under their own program."),
+ ("White-label event ground operations",
+  "Your client sees one seamless program. Our coordinators, greeters and chauffeurs plug into your run of show, your manifests and your "
+  "dispatch, and we deliver a pre-event logistics plan and a post-event report for every event."),
+ ("Multi-city event logistics across the USA and beyond",
+  "One partner for race weekends, championship games, festivals, trade shows and summits, across the United States, Mexico, Canada and Brazil."),
 ]
