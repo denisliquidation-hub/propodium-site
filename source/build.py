@@ -134,6 +134,36 @@ def photo(key, cls="photo", sizes="(max-width: 900px) 100vw, 760px", small=False
     return f'<figure class="{cls}">{img}{credit(p)}</figure>'
 
 
+# Featured partner band (Dec 2026): Mega Tickets USA, asked by Denis. Never call it a sponsor on this site.
+PARTNER_DIR = os.path.join(BASE, "partners")
+MTU_URL = "https://www.megaticketsusa.com"
+MTU_ALT = ("Mega Tickets USA: Your seat at the biggest shows. Concerts, festivals and sports. "
+           "Tickets, hotels and rides at megaticketsusa.com")
+def partner_src(w):
+    f = f"mega-tickets-usa-{w}.webp"
+    if IMG["inline"]:
+        return "data:image/webp;base64," + base64.b64encode(open(os.path.join(PARTNER_DIR, f), "rb").read()).decode()
+    return f'{IMG["pre"]}assets/img/partners/{f}'
+
+def featured_partner():
+    link = f'href="{MTU_URL}" target="_blank" rel="sponsored noopener"'
+    img = (f'<img src="{partner_src(1200)}" srcset="{partner_src(640)} 640w, {partner_src(1200)} 1200w" '
+           f'sizes="(max-width: 900px) 100vw, 620px" width="1200" height="630" alt="{esc(MTU_ALT)}" loading="lazy" decoding="async">')
+    return f'''<section class="section featured-partner" id="ticketing-partner" aria-labelledby="fp-title">
+  <div class="wrap">
+    <div class="fp-card">
+      <a class="fp-media" {link}>{img}</a>
+      <div class="fp-copy">
+        <span class="eyebrow">{STAR}Official ticketing partner</span>
+        <h2 id="fp-title">Tickets for the biggest shows with Mega Tickets USA.</h2>
+        <p>Concerts, festivals and sports, plus hotels and rides, all in one place. When your guests want to catch a show while they are in town, Mega Tickets USA is our ticketing partner.</p>
+        <a class="btn btn-gold" {link}>Visit Mega Tickets USA &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
 # ---------- page registry ----------
 # pid -> (file, title, description)
 PAGES = {
@@ -425,6 +455,8 @@ def home(href):
   </div>
 </section>
 
+{featured_partner()}
+
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="section-head">
@@ -542,6 +574,7 @@ def events(href):
   <div class="section-head"><span class="eyebrow">{STAR}2027 event deployments</span><h2>Explore by category</h2></div>
   <div class="cat-grid light">{category_cards(href)}</div>
 </div></section>
+{featured_partner()}
 <nav class="section other-cats" aria-label="Event logistics by city"><div class="wrap">
   <span class="eyebrow">{STAR}Event logistics by city</span>
   <ul class="chips">{city_chips(href)}</ul>
@@ -1035,6 +1068,9 @@ def build_site(SITE=SITE, clean=True):
         shutil.copy(os.path.join(BRAND, src), os.path.join(SITE, "assets", "img", dst))
     open(os.path.join(SITE, "favicon.svg"), "w").write(icon_svg)
     shutil.copy(SDS_SYMBOL, os.path.join(SITE, "assets", "img", "sds-symbol.png"))
+    os.makedirs(os.path.join(SITE, "assets", "img", "partners"))
+    for w in (640, 1200):
+        shutil.copy(os.path.join(PARTNER_DIR, f"mega-tickets-usa-{w}.webp"), os.path.join(SITE, "assets", "img", "partners"))
     os.makedirs(os.path.join(SITE, "assets", "img", "photos"))
     for key in PHOTOS:
         for w in (640, 1200):

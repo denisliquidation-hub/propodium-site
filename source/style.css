@@ -527,3 +527,17 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .city-places ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 620px) { .city-places ul { grid-template-columns: 1fr; } }
 .site-footer h4.footer-sub { margin-top: 22px; }
+
+/* Featured partner band (Mega Tickets USA) */
+.featured-partner { padding-block: 72px; }
+.fp-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 44px; background: var(--night); color: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: 0 18px 40px rgba(10, 28, 33, .18); }
+.fp-media { display: block; border-radius: 10px; overflow: hidden; line-height: 0; }
+.fp-media img { width: 100%; height: auto; transition: transform .3s ease; }
+.fp-media:hover img { transform: scale(1.02); }
+.fp-copy { display: grid; gap: 14px; justify-items: start; padding-right: 12px; }
+.fp-copy .eyebrow { color: var(--teal-light); }
+.fp-copy h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.2; }
+.fp-copy p { margin: 0 0 6px; color: #C9D6DA; }
+@media (max-width: 900px) { .fp-card { grid-template-columns: 1fr; gap: 24px; padding: 18px 18px 26px; } .fp-copy { padding: 0 6px; } }
+@media (max-width: 700px) { .featured-partner { padding-block: 48px; } }
+@media (prefers-reduced-motion: reduce) { .fp-media img { transition: none; } .fp-media:hover img { transform: none; } }
