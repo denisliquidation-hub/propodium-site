@@ -35,7 +35,7 @@ SDS_SYMBOL = os.path.join(BASE, "sds-symbol.png")
 
 # Google Analytics 4 (property "Pro Podium Events"). Loads only on the public
 # domain, so visits to the Railway test link don't count in the reports.
-GA_ID = "G-ZX0SN13VWN"
+GA_ID = "G-8W0BNF5Y9X"
 GA_TAG = f'''<script>
 if (/(^|\\.)propodiumevents\\.com$/.test(location.hostname)) {{
   var ga = document.createElement("script"); ga.async = true;
